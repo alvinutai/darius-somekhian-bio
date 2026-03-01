@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darius Somekhian — Professional Bio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  body {
+    background-color: #D2B48C;
+    font-family: 'Inter', sans-serif;
+    color: #2C1810;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto;
+    background-color: #D2B48C;
+    padding: 0.6in 0.75in;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative top border */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #5C3A1E, #8B6914, #5C3A1E);
+  }
+
+  /* Subtle corner accents */
+  .corner-accent {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-color: #8B6914;
+    border-style: solid;
+  }
+  .corner-accent.top-left { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+  .corner-accent.top-right { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+  .corner-accent.bottom-left { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+  .corner-accent.bottom-right { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+  /* Header Section */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #8B6914;
+  }
+
+  .photo-frame {
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 3px solid #8B6914;
+    box-shadow: 0 4px 12px rgba(60, 30, 10, 0.25);
+    overflow: hidden;
+    background: #C4A882;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .header-text {
+    flex: 1;
+    text-align: left;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #3B1F0B;
+    margin-bottom: 8px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #6B4226;
+  }
+
+  .titles {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .title-item {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #5C3A1E;
+    letter-spacing: 0.5px;
+    padding: 4px 14px;
+    border: 1px solid #8B691480;
+    border-radius: 2px;
+    background: #D2B48C;
+  }
+
+  /* Section Styling */
+  .section {
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #3B1F0B;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #8B691460;
+  }
+
+  .bio-text {
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #3D2417;
+    text-align: justify;
+  }
+
+  .bio-text + .bio-text {
+    margin-top: 10px;
+  }
+
+  /* Highlights Grid */
+  .highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-top: 8px;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .highlight-icon {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    background: #5C3A1E;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .highlight-icon svg {
+    width: 10px;
+    height: 10px;
+    fill: #D2B48C;
+  }
+
+  .highlight-text {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #3D2417;
+  }
+
+  .highlight-text strong {
+    color: #3B1F0B;
+  }
+
+  /* Expertise Tags */
+  .expertise-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .expertise-tag {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #3B1F0B;
+    padding: 5px 14px;
+    border: 1px solid #5C3A1E;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    background: rgba(210, 180, 140, 0.5);
+  }
+
+  /* Quote Block */
+  .quote-block {
+    margin: 20px 0;
+    padding: 16px 24px;
+    border-left: 3px solid #8B6914;
+    background: rgba(139, 105, 20, 0.08);
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: #3B1F0B;
+    line-height: 1.6;
+  }
+
+  .quote-attr {
+    font-size: 10.5px;
+    color: #6B4226;
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Contact Footer */
+  .contact-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid #8B6914;
+    text-align: center;
+  }
+
+  .contact-items {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    font-size: 11px;
+    color: #5C3A1E;
+    letter-spacing: 0.5px;
+  }
+
+  .contact-item strong {
+    font-weight: 600;
+    color: #3B1F0B;
+  }
+
+  @media print {
+    body { background-color: #D2B48C; }
+    .page { padding: 0.5in 0.65in; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="corner-accent top-left"></div>
+  <div class="corner-accent top-right"></div>
+  <div class="corner-accent bottom-left"></div>
+  <div class="corner-accent bottom-right"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="photo-frame">
+      <img src="darius_somekhian_photo.jpg" alt="Darius Somekhian">
+    </div>
+    <div class="header-text">
+      <div class="name">Darius Somekhian</div>
+      <div class="tagline">Entrepreneur &bull; Strategist &bull; Dental Industry Innovator</div>
+      <div class="titles">
+        <span class="title-item">Co-Founder, Pair Dental</span>
+        <span class="title-item">Head of Strategic Partnerships, Cloud Dentistry</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bio -->
+  <div class="section">
+    <div class="section-title">Professional Biography</div>
+    <div class="bio-text">
+      Darius Somekhian is a seasoned entrepreneur and business development strategist whose career in the dental industry spans over two decades. Beginning at the age of 18 selling dental supplies from the trunk of his car, Darius built his dental supply and equipment company to over $15 million in annual revenue before executing a successful exit to Benco Dental Supply, where he went on to open the Southern California market for the corporation.
+    </div>
+    <div class="bio-text">
+      Today, Darius serves as Co-Founder and Board Member of Pair Dental, where he pioneered the dental specialists traveling model — contracting with over 1,000 dental specialists and matching them with hundreds of practices nationwide. He also serves as Head of Strategic Partnerships at Cloud Dentistry, the leading digital marketplace connecting dental professionals with offices for work and hire opportunities. His consulting portfolio includes engagements with privately-owned dental group practices generating $100M+ in annual revenue.
+    </div>
+    <div class="bio-text">
+      Beyond dentistry, Darius demonstrated his entrepreneurial versatility by designing, inventing, and selling over 500,000 units of the world's first affordable pregnancy test — a testament to his ability to identify market opportunities and bring innovative products to scale.
+    </div>
+  </div>
+
+  <!-- Quote -->
+  <div class="quote-block">
+    <div class="quote-text">"Dentistry's Bullet"</div>
+    <div class="quote-attr">— Industry moniker earned for his networking prowess and deal-making speed</div>
+  </div>
+
+  <!-- Career Highlights -->
+  <div class="section">
+    <div class="section-title">Career Highlights</div>
+    <div class="highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg viewBox="0 0 10 10"><polygon points="5,1 6.5,4 10,4.5 7.5,7 8,10 5,8.5 2,10 2.5,7 0,4.5 3.5,4"/></svg></div>
+        <div class="highlight-text">Built dental supply company to <strong>$15M+ annual revenue</strong> before exit</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg viewBox="0 0 10 10"><polygon points="5,1 6.5,4 10,4.5 7.5,7 8,10 5,8.5 2,10 2.5,7 0,4.5 3.5,4"/></svg></div>
+        <div class="highlight-text">Contracted with <strong>1,000+ dental specialists</strong> nationwide</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg viewBox="0 0 10 10"><polygon points="5,1 6.5,4 10,4.5 7.5,7 8,10 5,8.5 2,10 2.5,7 0,4.5 3.5,4"/></svg></div>
+        <div class="highlight-text">Opened <strong>Southern California market</strong> for Benco Dental</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg viewBox="0 0 10 10"><polygon points="5,1 6.5,4 10,4.5 7.5,7 8,10 5,8.5 2,10 2.5,7 0,4.5 3.5,4"/></svg></div>
+        <div class="highlight-text">Sold <strong>500,000+ units</strong> of world's first affordable pregnancy test</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg viewBox="0 0 10 10"><polygon points="5,1 6.5,4 10,4.5 7.5,7 8,10 5,8.5 2,10 2.5,7 0,4.5 3.5,4"/></svg></div>
+        <div class="highlight-text">Consulted for dental groups with <strong>$100M+ in revenue</strong></div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><svg viewBox="0 0 10 10"><polygon points="5,1 6.5,4 10,4.5 7.5,7 8,10 5,8.5 2,10 2.5,7 0,4.5 3.5,4"/></svg></div>
+        <div class="highlight-text">Co-host of <strong>The Truth Behind Dentistry</strong> podcast</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="bio-text">
+      <strong>University of California, Los Angeles (UCLA)</strong> — Bachelor's Degree, History
+    </div>
+  </div>
+
+  <!-- Areas of Expertise -->
+  <div class="section">
+    <div class="section-title">Areas of Expertise</div>
+    <div class="expertise-grid">
+      <span class="expertise-tag">Sales Strategy</span>
+      <span class="expertise-tag">Go-to-Market Strategy</span>
+      <span class="expertise-tag">Business Development</span>
+      <span class="expertise-tag">Fundraising</span>
+      <span class="expertise-tag">Networking</span>
+      <span class="expertise-tag">Engagement Acceleration</span>
+      <span class="expertise-tag">In-House Specialty Development</span>
+      <span class="expertise-tag">Recruitment Strategy</span>
+      <span class="expertise-tag">Custom Journey Analysis</span>
+      <span class="expertise-tag">Dental Industry Consulting</span>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-footer">
+    <div class="contact-items">
+      <span class="contact-item"><strong>Web:</strong> CloudDentistry.com</span>
+      <span class="contact-item"><strong>LinkedIn:</strong> linkedin.com/in/dariussomekhian</span>
+      <span class="contact-item"><strong>Company:</strong> Pair Dental &bull; Cloud Dentistry</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
